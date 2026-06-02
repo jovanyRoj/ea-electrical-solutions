@@ -1,0 +1,823 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8"/>
+<meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+<title>E7 A Electrical Solution — Edmond, Oklahoma</title>
+<style>
+*,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
+html{font-size:16px;-webkit-font-smoothing:antialiased;scroll-behavior:smooth}
+body{font-family:-apple-system,BlinkMacSystemFont,'Segoe UI',system-ui,sans-serif;background:#06060f;color:#fff;overflow-x:hidden}
+a{text-decoration:none;color:inherit}
+::-webkit-scrollbar{width:4px}
+::-webkit-scrollbar-thumb{background:rgba(240,180,41,.5);border-radius:2px}
+
+/* ── TOKENS ── */
+:root{
+  --gold:#f0b429;--gold2:#ffd060;--gdim:rgba(240,180,41,.12);--gglow:rgba(240,180,41,.35);
+  --gb:rgba(255,255,255,.08);--gbr:rgba(255,255,255,.14);--gs:rgba(255,255,255,.26);
+  --blur:blur(24px);--blurs:blur(12px);--pill:9999px;
+}
+
+/* ── BACKGROUND ── */
+#bg{position:fixed;inset:0;z-index:0;overflow:hidden;pointer-events:none}
+.orb{position:absolute;border-radius:50%;filter:blur(80px);will-change:transform}
+.o1{width:700px;height:700px;top:-20%;left:-18%;opacity:.55;
+  background:radial-gradient(circle,#5b21b6,transparent 70%);animation:oa 26s ease-in-out infinite}
+.o2{width:600px;height:600px;top:25%;right:-12%;opacity:.45;
+  background:radial-gradient(circle,#1e40af,transparent 70%);animation:ob 32s ease-in-out infinite}
+.o3{width:480px;height:480px;bottom:8%;left:12%;opacity:.35;
+  background:radial-gradient(circle,#0e7490,transparent 70%);animation:oc 24s ease-in-out infinite}
+.o4{width:380px;height:380px;top:50%;left:42%;opacity:.28;
+  background:radial-gradient(circle,#9d174d,transparent 70%);animation:od 28s ease-in-out infinite}
+.o5{width:320px;height:320px;bottom:-5%;right:8%;opacity:.32;
+  background:radial-gradient(circle,#1d4ed8,transparent 70%);animation:oe 20s ease-in-out infinite}
+@keyframes oa{0%,100%{transform:translate(0,0)}50%{transform:translate(55px,-70px)}}
+@keyframes ob{0%,100%{transform:translate(0,0)}50%{transform:translate(-45px,55px)}}
+@keyframes oc{0%,100%{transform:translate(0,0)}50%{transform:translate(35px,-45px)}}
+@keyframes od{0%,100%{transform:translate(0,0)}50%{transform:translate(-55px,35px)}}
+@keyframes oe{0%,100%{transform:translate(0,0)}50%{transform:translate(45px,-55px)}}
+#veil{position:fixed;inset:0;z-index:1;pointer-events:none;
+  background:linear-gradient(180deg,rgba(6,6,15,.58) 0%,rgba(6,6,15,.42) 50%,rgba(6,6,15,.62) 100%)}
+
+/* ── GLASS ── */
+.g{background:var(--gb);backdrop-filter:var(--blur);-webkit-backdrop-filter:var(--blur);
+  border:1px solid var(--gbr);border-radius:28px;
+  box-shadow:0 8px 40px rgba(0,0,0,.45),inset 0 1px 0 var(--gs),inset 0 -1px 0 rgba(0,0,0,.12)}
+.gsm{background:var(--gb);backdrop-filter:var(--blurs);-webkit-backdrop-filter:var(--blurs);
+  border:1px solid var(--gbr);border-radius:18px;
+  box-shadow:0 4px 20px rgba(0,0,0,.38),inset 0 1px 0 var(--gs)}
+.gpill{background:rgba(255,255,255,.08);backdrop-filter:var(--blurs);-webkit-backdrop-filter:var(--blurs);
+  border:1px solid rgba(255,255,255,.16);border-radius:var(--pill);
+  box-shadow:inset 0 1px 0 rgba(255,255,255,.18)}
+
+/* ── LOADER ── */
+#loader{position:fixed;inset:0;z-index:9999;background:#06060f;
+  display:flex;align-items:center;justify-content:center;
+  transition:opacity .7s ease,visibility .7s ease}
+#loader.out{opacity:0;visibility:hidden;pointer-events:none}
+.lcard{padding:48px 60px;display:flex;flex-direction:column;align-items:center;gap:22px;
+  border-radius:28px;position:relative;overflow:hidden;min-width:300px;text-align:center}
+.lcard::before{content:'';position:absolute;inset:0;border-radius:inherit;
+  background:radial-gradient(ellipse at 30% 30%,rgba(91,33,182,.5),transparent 55%),
+             radial-gradient(ellipse at 70% 70%,rgba(30,64,175,.4),transparent 55%)}
+.lcard>*{position:relative;z-index:1}
+
+.lbolt{width:48px;height:60px;margin-bottom:4px}
+.lbolt svg{width:100%;height:100%;filter:drop-shadow(0 0 16px var(--gold))}
+.lbp{stroke-dasharray:220;stroke-dashoffset:220;animation:ldraw .85s ease forwards .2s}
+.lbf{opacity:0;animation:lfill .3s ease forwards .95s}
+@keyframes ldraw{to{stroke-dashoffset:0}}
+@keyframes lfill{to{opacity:.8}}
+
+.lname{font-size:1.45rem;font-weight:700;letter-spacing:-.03em;opacity:0;animation:lup .5s ease forwards .9s}
+.lname span{color:var(--gold)}
+.lbar{width:160px;height:2px;background:rgba(255,255,255,.08);border-radius:2px;overflow:hidden;
+  opacity:0;animation:lup .4s ease forwards 1.2s}
+.lfill{height:100%;width:0;background:linear-gradient(90deg,var(--gold),var(--gold2));
+  border-radius:2px;box-shadow:0 0 10px var(--gold);animation:lbar 1.4s ease forwards 1.3s}
+.lsub{font-size:.65rem;letter-spacing:.18em;text-transform:uppercase;color:rgba(255,255,255,.35);
+  opacity:0;animation:lup .4s ease forwards 1.6s}
+@keyframes lup{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:none}}
+@keyframes lbar{to{width:100%}}
+
+/* ── NAV ── */
+#nav{position:fixed;top:14px;left:50%;transform:translateX(-50%);z-index:800;
+  width:calc(100% - 36px);max-width:1100px;padding:12px 18px;
+  display:flex;align-items:center;justify-content:space-between;
+  border-radius:var(--pill);background:rgba(6,6,15,.6);
+  backdrop-filter:var(--blur);-webkit-backdrop-filter:var(--blur);
+  border:1px solid rgba(255,255,255,.1);
+  box-shadow:0 4px 28px rgba(0,0,0,.4),inset 0 1px 0 rgba(255,255,255,.07);
+  transition:all .35s}
+#nav.scrolled{background:rgba(6,6,15,.82);border-color:rgba(255,255,255,.13)}
+.logo{display:flex;align-items:center;gap:10px;cursor:pointer}
+.li{width:30px;height:30px;background:linear-gradient(135deg,var(--gold),#e8890a);
+  border-radius:9px;display:flex;align-items:center;justify-content:center;flex-shrink:0;
+  box-shadow:0 2px 10px var(--gglow)}
+.li svg{width:14px;height:14px;fill:none;stroke:#000;stroke-width:2.5;stroke-linecap:round;stroke-linejoin:round}
+.lt{font-size:.88rem;font-weight:700;letter-spacing:-.02em}
+.lt em{color:var(--gold);font-style:normal}
+.nlinks{display:flex;gap:2px}
+.nl{padding:8px 14px;border-radius:var(--pill);font-size:.78rem;font-weight:500;
+  color:rgba(255,255,255,.58);transition:all .2s;cursor:pointer}
+.nl:hover,.nl.on{color:#fff;background:rgba(255,255,255,.08)}
+.nbtn{padding:9px 18px;background:linear-gradient(135deg,var(--gold),#e8890a);
+  color:#000;border-radius:var(--pill);font-size:.78rem;font-weight:600;
+  box-shadow:0 2px 12px var(--gglow),inset 0 1px 0 rgba(255,255,255,.22);transition:all .3s;cursor:pointer}
+.nbtn:hover{transform:scale(1.05);box-shadow:0 4px 22px var(--gglow)}
+.ham{display:none;width:30px;height:30px;background:rgba(255,255,255,.07);
+  border:1px solid rgba(255,255,255,.1);border-radius:8px;
+  flex-direction:column;gap:5px;align-items:center;justify-content:center;cursor:pointer}
+.ham span{width:15px;height:1.5px;background:#fff;display:block;transition:all .3s;border-radius:1px}
+.ham.open span:nth-child(1){transform:translateY(6.5px) rotate(45deg)}
+.ham.open span:nth-child(2){opacity:0}
+.ham.open span:nth-child(3){transform:translateY(-6.5px) rotate(-45deg)}
+.mob{display:none;position:fixed;inset:0;z-index:700;
+  background:rgba(6,6,15,.97);backdrop-filter:blur(40px);-webkit-backdrop-filter:blur(40px);
+  flex-direction:column;align-items:center;justify-content:center;gap:32px}
+.mob.open{display:flex}
+.mob a{font-size:1.9rem;font-weight:700;color:rgba(255,255,255,.58);transition:color .2s}
+.mob a:hover{color:var(--gold)}
+
+/* ── HERO REVEAL ── */
+.ha{opacity:0;transform:translateY(20px);transition:opacity .65s ease,transform .65s ease}
+.ha.show{opacity:1;transform:none}
+
+/* ── HERO ── */
+#hero{position:relative;min-height:100vh;display:flex;align-items:center;overflow:hidden;z-index:2}
+.hbg{position:absolute;inset:0;z-index:0;
+  background:linear-gradient(135deg,rgba(91,33,182,.15) 0%,rgba(30,64,175,.1) 40%,transparent 70%)}
+.hbg::after{content:'';position:absolute;inset:0;
+  background:linear-gradient(to right,rgba(6,6,15,.85),rgba(6,6,15,.35) 55%,rgba(6,6,15,.6))}
+/* SVG electrical grid pattern */
+.hbg::before{content:'';position:absolute;inset:0;opacity:.04;
+  background-image:repeating-linear-gradient(0deg,#fff 0,#fff 1px,transparent 1px,transparent 60px),
+                   repeating-linear-gradient(90deg,#fff 0,#fff 1px,transparent 1px,transparent 60px)}
+
+.hin{position:relative;z-index:2;width:100%;max-width:1100px;margin:0 auto;
+  padding:110px 24px 72px;display:grid;grid-template-columns:1fr 360px;gap:52px;align-items:center}
+
+.hbadge{display:inline-flex;align-items:center;gap:8px;padding:7px 14px;margin-bottom:22px;
+  font-size:.68rem;font-weight:600;letter-spacing:.1em;text-transform:uppercase;color:var(--gold)}
+.bdot{width:6px;height:6px;border-radius:50%;background:var(--gold);flex-shrink:0;
+  animation:pulse 2s ease-in-out infinite}
+@keyframes pulse{0%{box-shadow:0 0 0 0 var(--gglow)}70%{box-shadow:0 0 0 8px rgba(240,180,41,0)}100%{box-shadow:0 0 0 0 rgba(240,180,41,0)}}
+
+.hh1{font-size:clamp(2.8rem,6vw,5.2rem);font-weight:700;line-height:1;letter-spacing:-.05em;margin-bottom:20px}
+.hg{display:block;background:linear-gradient(125deg,var(--gold) 0%,var(--gold2) 45%,#fff 90%);
+  -webkit-background-clip:text;-webkit-text-fill-color:transparent;background-clip:text}
+
+.hsub{font-size:1rem;font-weight:300;line-height:1.75;color:rgba(255,255,255,.6);
+  max-width:440px;margin-bottom:32px}
+
+.hbtns{display:flex;gap:12px;flex-wrap:wrap}
+.bp{display:inline-flex;align-items:center;gap:8px;padding:13px 26px;
+  background:linear-gradient(135deg,var(--gold),#e8890a);color:#000;
+  border-radius:var(--pill);font-size:.85rem;font-weight:600;cursor:pointer;
+  box-shadow:0 4px 22px var(--gglow),inset 0 1px 0 rgba(255,255,255,.28);
+  transition:all .3s;position:relative;overflow:hidden}
+.bp::after{content:'';position:absolute;inset:0;
+  background:linear-gradient(90deg,transparent,rgba(255,255,255,.22),transparent);
+  transform:translateX(-110%);transition:transform .5s}
+.bp:hover{transform:scale(1.04);box-shadow:0 6px 32px rgba(240,180,41,.55)}
+.bp:hover::after{transform:translateX(110%)}
+.bp svg{width:14px;height:14px;flex-shrink:0}
+.bg{display:inline-flex;align-items:center;gap:7px;padding:13px 26px;
+  background:rgba(255,255,255,.08);border:1px solid rgba(255,255,255,.16);
+  border-radius:var(--pill);font-size:.85rem;font-weight:500;color:#fff;cursor:pointer;
+  backdrop-filter:var(--blurs);transition:all .3s}
+.bg:hover{background:rgba(255,255,255,.13);transform:scale(1.03)}
+
+/* Hero stat card */
+.hcard{padding:28px 24px}
+.hclbl{font-size:.62rem;letter-spacing:.16em;text-transform:uppercase;color:rgba(255,255,255,.32);margin-bottom:18px}
+.s2x2{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-bottom:18px}
+.stile{padding:16px 12px;text-align:center;border-radius:14px;
+  background:rgba(255,255,255,.05);border:1px solid rgba(255,255,255,.07);transition:all .3s}
+.stile:hover{background:rgba(255,255,255,.09);border-color:rgba(240,180,41,.18)}
+.snum{font-size:1.9rem;font-weight:700;letter-spacing:-.05em;line-height:1;margin-bottom:3px;
+  background:linear-gradient(135deg,var(--gold),var(--gold2));
+  -webkit-background-clip:text;-webkit-text-fill-color:transparent;background-clip:text;display:block}
+.slbl{font-size:.6rem;color:rgba(255,255,255,.36);letter-spacing:.08em;text-transform:uppercase}
+.hdiv{height:1px;background:rgba(255,255,255,.07);margin-bottom:16px}
+.telrow{display:flex;align-items:center;gap:11px;padding:11px 14px;
+  background:rgba(240,180,41,.08);border:1px solid rgba(240,180,41,.18);
+  border-radius:13px;transition:all .3s;cursor:pointer}
+.telrow:hover{background:rgba(240,180,41,.14)}
+.telic{width:32px;height:32px;background:linear-gradient(135deg,var(--gold),#e8890a);
+  border-radius:50%;display:flex;align-items:center;justify-content:center;flex-shrink:0}
+.telic svg{width:14px;height:14px;stroke:#000;fill:none;stroke-width:2.2}
+.telsub{font-size:.6rem;color:rgba(255,255,255,.32);letter-spacing:.1em;text-transform:uppercase;margin-bottom:1px}
+.telnum{font-size:.88rem;font-weight:600;color:var(--gold)}
+
+.scrl{position:absolute;bottom:28px;left:50%;transform:translateX(-50%);z-index:2;
+  display:flex;flex-direction:column;align-items:center;gap:6px}
+.sct{width:1px;height:38px;background:rgba(255,255,255,.1);overflow:hidden;position:relative}
+.scb{position:absolute;inset:0;top:-100%;background:linear-gradient(to bottom,transparent,var(--gold));
+  animation:sdown 2s ease-in-out infinite}
+@keyframes sdown{from{top:-100%}to{top:100%}}
+.scrl span{font-size:.55rem;letter-spacing:.2em;text-transform:uppercase;color:rgba(255,255,255,.28)}
+
+/* ── SHARED ── */
+section{position:relative;z-index:2;padding:100px 24px}
+.wrap{max-width:1100px;margin:0 auto}
+.rv{opacity:0;transform:translateY(28px);transition:opacity .7s ease,transform .7s ease}
+.rvl{opacity:0;transform:translateX(-26px);transition:opacity .7s ease,transform .7s ease}
+.rvr{opacity:0;transform:translateX(26px);transition:opacity .7s ease,transform .7s ease}
+.rv.in,.rvl.in,.rvr.in{opacity:1;transform:none}
+.d1{transition-delay:.07s}.d2{transition-delay:.14s}.d3{transition-delay:.21s}
+.d4{transition-delay:.28s}.d5{transition-delay:.35s}.d6{transition-delay:.42s}
+
+.ey{display:inline-flex;align-items:center;gap:8px;padding:6px 13px;
+  font-size:.65rem;font-weight:600;letter-spacing:.14em;text-transform:uppercase;color:var(--gold)}
+.ey::before{content:'';width:14px;height:1px;background:var(--gold)}
+
+h2.ttl{font-size:clamp(1.9rem,4vw,3.4rem);font-weight:700;letter-spacing:-.04em;line-height:1.08;margin-bottom:14px}
+h2.ttl em{background:linear-gradient(135deg,var(--gold),var(--gold2));
+  -webkit-background-clip:text;-webkit-text-fill-color:transparent;background-clip:text;font-style:normal}
+.sub{font-size:.93rem;font-weight:300;line-height:1.8;color:rgba(255,255,255,.5)}
+
+/* ── SERVICES ── */
+#services{background:linear-gradient(180deg,transparent,rgba(13,13,26,.5),transparent)}
+.sh{text-align:center;margin-bottom:52px}.sh .sub{margin:0 auto}
+.sgrid{display:grid;grid-template-columns:repeat(3,1fr);gap:14px}
+.sc{padding:28px 24px;position:relative;overflow:hidden;border-radius:24px;
+  backdrop-filter:var(--blur);-webkit-backdrop-filter:var(--blur);
+  border:1px solid rgba(255,255,255,.1);
+  box-shadow:0 4px 24px rgba(0,0,0,.4),inset 0 1px 0 rgba(255,255,255,.12);
+  transition:transform .35s cubic-bezier(.34,1.4,.64,1),box-shadow .35s}
+.sc::before{content:'';position:absolute;top:0;left:10%;right:10%;height:1px;
+  background:linear-gradient(90deg,transparent,rgba(255,255,255,.4),transparent)}
+.sc:nth-child(1){background:linear-gradient(135deg,rgba(91,33,182,.22),rgba(255,255,255,.05))}
+.sc:nth-child(2){background:linear-gradient(135deg,rgba(30,64,175,.22),rgba(255,255,255,.05))}
+.sc:nth-child(3){background:linear-gradient(135deg,rgba(14,116,144,.2),rgba(255,255,255,.05))}
+.sc:nth-child(4){background:linear-gradient(135deg,rgba(157,23,77,.2),rgba(255,255,255,.05))}
+.sc:nth-child(5){background:linear-gradient(135deg,rgba(29,78,216,.22),rgba(255,255,255,.05))}
+.sc:nth-child(6){background:linear-gradient(135deg,rgba(5,150,105,.2),rgba(255,255,255,.05))}
+.sc:hover{transform:translateY(-6px) scale(1.015);box-shadow:0 22px 50px rgba(0,0,0,.52),0 0 0 1px rgba(255,255,255,.15)}
+.sico{width:46px;height:46px;border-radius:12px;margin-bottom:18px;display:flex;align-items:center;justify-content:center;position:relative;overflow:hidden}
+.sico::before{content:'';position:absolute;inset:0;background:linear-gradient(135deg,rgba(255,255,255,.18),rgba(255,255,255,.04))}
+.sc:nth-child(1) .sico{background:rgba(167,139,250,.22)}
+.sc:nth-child(2) .sico{background:rgba(96,165,250,.18)}
+.sc:nth-child(3) .sico{background:rgba(45,212,191,.18)}
+.sc:nth-child(4) .sico{background:rgba(249,168,212,.18)}
+.sc:nth-child(5) .sico{background:rgba(99,102,241,.2)}
+.sc:nth-child(6) .sico{background:rgba(52,211,153,.18)}
+.sico svg{width:22px;height:22px;stroke:#fff;fill:none;stroke-width:1.7;stroke-linecap:round;stroke-linejoin:round;position:relative;z-index:1}
+.sbig{position:absolute;top:16px;right:18px;font-size:2.6rem;font-weight:700;color:rgba(255,255,255,.04);line-height:1}
+.sname{font-size:.95rem;font-weight:600;letter-spacing:-.02em;margin-bottom:8px}
+.sdesc{font-size:.78rem;color:rgba(255,255,255,.43);line-height:1.7;font-weight:300}
+.stag{display:inline-flex;margin-top:14px;padding:4px 10px;border-radius:var(--pill);
+  font-size:.6rem;font-weight:600;letter-spacing:.08em;text-transform:uppercase;
+  background:rgba(255,255,255,.06);border:1px solid rgba(255,255,255,.1);color:rgba(255,255,255,.4)}
+
+/* ── ABOUT ── */
+#about{padding:100px 24px}
+.ag{display:grid;grid-template-columns:1fr 1fr;gap:60px;align-items:center}
+.aimg{position:relative;border-radius:28px;overflow:hidden;aspect-ratio:4/5}
+/* SVG art panel instead of external image */
+.aimg-art{width:100%;height:100%;display:flex;align-items:center;justify-content:center;
+  background:linear-gradient(135deg,rgba(91,33,182,.25) 0%,rgba(30,64,175,.2) 50%,rgba(14,116,144,.15) 100%);
+  position:relative;overflow:hidden}
+.aimg-art::before{content:'';position:absolute;inset:0;opacity:.06;
+  background-image:repeating-linear-gradient(0deg,#fff 0,#fff 1px,transparent 1px,transparent 48px),
+                   repeating-linear-gradient(90deg,#fff 0,#fff 1px,transparent 1px,transparent 48px)}
+.aimg-art svg{width:140px;height:140px;opacity:.25;filter:drop-shadow(0 0 40px var(--gold))}
+.acap{position:absolute;bottom:16px;left:16px;right:16px;padding:14px 16px;border-radius:14px;
+  background:rgba(6,6,15,.72);backdrop-filter:var(--blurs);border:1px solid rgba(255,255,255,.1)}
+.acrow{display:flex;align-items:center;gap:10px}
+.acdot{width:7px;height:7px;border-radius:50%;background:var(--gold);flex-shrink:0;animation:pulse 2s ease-in-out infinite}
+.act{font-size:.76rem;font-weight:500}.acs{font-size:.65rem;color:rgba(255,255,255,.38);margin-top:1px}
+
+.aq{font-size:clamp(1rem,2vw,1.35rem);font-weight:400;line-height:1.55;color:rgba(255,255,255,.82);
+  margin:24px 0;padding-left:18px;border-left:2px solid var(--gold);font-style:italic}
+.ab{font-size:.88rem;line-height:1.85;color:rgba(255,255,255,.48);margin-bottom:28px;font-weight:300}
+.creds{display:flex;flex-direction:column;gap:9px;margin-bottom:32px}
+.crd{display:flex;align-items:center;gap:13px;padding:12px 16px;border-radius:12px;
+  background:rgba(255,255,255,.04);border:1px solid rgba(255,255,255,.07);transition:all .3s}
+.crd:hover{background:rgba(255,255,255,.08);border-color:rgba(240,180,41,.16)}
+.cric{width:32px;height:32px;border-radius:9px;background:var(--gdim);
+  display:flex;align-items:center;justify-content:center;flex-shrink:0}
+.cric svg{width:16px;height:16px;stroke:var(--gold);fill:none;stroke-width:1.8}
+.crt strong{display:block;font-size:.8rem;font-weight:600;margin-bottom:1px}
+.crt span{font-size:.7rem;color:rgba(255,255,255,.4)}
+
+/* Figures */
+.figs{display:flex;flex-direction:column;gap:0}
+.fig{padding:28px 0;border-bottom:1px solid rgba(255,255,255,.07)}
+.fig:first-child{border-top:1px solid rgba(255,255,255,.07)}
+.fignum{font-size:clamp(3rem,6vw,5rem);font-weight:700;font-style:italic;line-height:1;
+  background:linear-gradient(135deg,var(--gold),var(--gold2));
+  -webkit-background-clip:text;-webkit-text-fill-color:transparent;background-clip:text;margin-bottom:4px}
+.figlbl{font-size:.63rem;letter-spacing:.16em;text-transform:uppercase;color:rgba(255,255,255,.45)}
+.fignote{font-size:.78rem;color:rgba(255,255,255,.32);margin-top:5px;line-height:1.5}
+
+/* ── PROCESS ── */
+#process{background:linear-gradient(180deg,transparent,rgba(13,13,26,.45),transparent)}
+.pgrid{display:grid;grid-template-columns:repeat(4,1fr);gap:13px;margin-top:52px}
+.pc{padding:30px 22px;text-align:center;border-radius:24px;
+  backdrop-filter:var(--blur);-webkit-backdrop-filter:var(--blur);
+  border:1px solid rgba(255,255,255,.1);background:var(--gb);
+  box-shadow:0 4px 20px rgba(0,0,0,.35),inset 0 1px 0 rgba(255,255,255,.1);
+  transition:all .35s;position:relative}
+.pc::before{content:'';position:absolute;top:0;left:10%;right:10%;height:1px;
+  background:linear-gradient(90deg,transparent,rgba(255,255,255,.35),transparent)}
+.pc:hover{transform:translateY(-5px)}
+.pnum{width:42px;height:42px;border-radius:50%;margin:0 auto 18px;
+  display:flex;align-items:center;justify-content:center;
+  background:linear-gradient(135deg,var(--gold),#e8890a);font-size:.9rem;font-weight:700;color:#000;
+  box-shadow:0 4px 16px var(--gglow)}
+.ptitle{font-size:.9rem;font-weight:600;letter-spacing:-.01em;margin-bottom:9px}
+.pdesc{font-size:.76rem;color:rgba(255,255,255,.43);line-height:1.7;font-weight:300}
+
+/* ── TESTIMONIALS ── */
+#testimonials{padding:100px 24px}
+.th{text-align:center;margin-bottom:48px}.th .sub{margin:0 auto}
+.tgrid{display:grid;grid-template-columns:1fr 1fr;gap:13px}
+.tc{padding:30px 26px;position:relative;overflow:hidden;border-radius:24px;
+  backdrop-filter:var(--blur);-webkit-backdrop-filter:var(--blur);
+  border:1px solid rgba(255,255,255,.1);background:var(--gb);
+  box-shadow:0 4px 24px rgba(0,0,0,.4),inset 0 1px 0 rgba(255,255,255,.1);
+  transition:transform .3s,box-shadow .3s}
+.tc:hover{transform:translateY(-4px);box-shadow:0 18px 50px rgba(0,0,0,.52)}
+.tc::before{content:'';position:absolute;top:0;left:10%;right:10%;height:1px;
+  background:linear-gradient(90deg,transparent,rgba(255,255,255,.28),transparent)}
+.tc::after{content:'\201C';position:absolute;top:-10px;right:16px;
+  font-size:6.5rem;color:rgba(255,255,255,.04);line-height:1;font-style:italic;pointer-events:none}
+.tbig{grid-column:span 2;display:grid;grid-template-columns:1fr auto;gap:36px;align-items:center}
+.tbig .tq{font-size:1rem}
+.tst{display:flex;gap:3px;margin-bottom:14px}
+.s{width:12px;height:12px;fill:var(--gold)}
+.tq{font-size:.88rem;font-weight:300;line-height:1.8;color:rgba(255,255,255,.76);
+  margin-bottom:20px;font-style:italic}
+.tau{display:flex;align-items:center;gap:11px}
+.tav{width:36px;height:36px;border-radius:50%;display:flex;align-items:center;justify-content:center;
+  font-size:.8rem;font-weight:600;border:1.5px solid rgba(255,255,255,.14);flex-shrink:0}
+.tnm{font-size:.82rem;font-weight:600}
+.tlc{font-size:.66rem;color:rgba(255,255,255,.35);margin-top:1px}
+
+/* ── CONTACT ── */
+#contact{background:linear-gradient(180deg,transparent,rgba(13,13,26,.45),transparent)}
+.cg{display:grid;grid-template-columns:1fr 1.3fr;gap:48px;align-items:start}
+.citl{font-size:clamp(1.8rem,3.5vw,2.8rem);font-weight:700;letter-spacing:-.04em;margin-bottom:14px}
+.cways{display:flex;flex-direction:column;gap:9px;margin:28px 0}
+.cw{display:flex;align-items:center;gap:13px;padding:13px 16px;border-radius:14px;
+  text-decoration:none;color:inherit;transition:all .3s}
+.cw:hover{background:rgba(255,255,255,.06)}
+.cwic{width:36px;height:36px;border-radius:10px;background:var(--gdim);
+  border:1px solid rgba(240,180,41,.18);display:flex;align-items:center;justify-content:center;flex-shrink:0}
+.cwic svg{width:16px;height:16px;stroke:var(--gold);fill:none;stroke-width:1.8}
+.cwl{font-size:.6rem;color:rgba(255,255,255,.3);letter-spacing:.1em;text-transform:uppercase;margin-bottom:2px}
+.cwv{font-size:.86rem;font-weight:500}
+
+.fw{padding:34px 30px;border-radius:28px;position:relative;overflow:hidden}
+.fw::before{content:'';position:absolute;inset:0;border-radius:inherit;
+  background:radial-gradient(ellipse at 25% 25%,rgba(91,33,182,.12),transparent 55%),
+             radial-gradient(ellipse at 75% 75%,rgba(30,64,175,.1),transparent 55%)}
+.fw>*{position:relative;z-index:1}
+.ftl{font-size:1.38rem;font-weight:700;letter-spacing:-.03em;margin-bottom:4px}
+.fsl{font-size:.76rem;color:rgba(255,255,255,.36);margin-bottom:26px}
+.fr{display:grid;grid-template-columns:1fr 1fr;gap:11px}
+.fg{display:flex;flex-direction:column;gap:6px;margin-bottom:11px}
+.fg label{font-size:.6rem;letter-spacing:.12em;text-transform:uppercase;color:rgba(255,255,255,.33)}
+.fg input,.fg select,.fg textarea{
+  background:rgba(255,255,255,.06);border:1px solid rgba(255,255,255,.1);
+  border-radius:11px;padding:11px 14px;font-size:.85rem;color:#fff;font-family:inherit;
+  outline:none;width:100%;transition:all .25s}
+.fg input::placeholder,.fg textarea::placeholder{color:rgba(255,255,255,.2)}
+.fg input:focus,.fg select:focus,.fg textarea:focus{
+  border-color:rgba(240,180,41,.42);background:rgba(255,255,255,.09);
+  box-shadow:0 0 0 3px rgba(240,180,41,.07)}
+.fg select{appearance:none;cursor:pointer}
+.fg select option{background:#181826}
+.fg textarea{resize:vertical;min-height:96px;line-height:1.6}
+.fbtn{width:100%;margin-top:4px;padding:13px;border:none;border-radius:var(--pill);
+  background:linear-gradient(135deg,var(--gold),#e8890a);color:#000;
+  font-size:.85rem;font-weight:600;cursor:pointer;font-family:inherit;
+  box-shadow:0 4px 20px var(--gglow),inset 0 1px 0 rgba(255,255,255,.25);
+  transition:all .3s;position:relative;overflow:hidden}
+.fbtn::after{content:'';position:absolute;inset:0;
+  background:linear-gradient(90deg,transparent,rgba(255,255,255,.2),transparent);
+  transform:translateX(-110%);transition:transform .5s}
+.fbtn:hover{transform:scale(1.02);box-shadow:0 6px 32px rgba(240,180,41,.55)}
+.fbtn:hover::after{transform:translateX(110%)}
+
+/* ── FOOTER ── */
+footer{position:relative;z-index:2;padding:56px 24px 28px;border-top:1px solid rgba(255,255,255,.06)}
+.ft{max-width:1100px;margin:0 auto}
+.ftop{display:grid;grid-template-columns:2fr 1fr 1fr 1.2fr;gap:44px;margin-bottom:44px}
+.fbl p{font-size:.78rem;color:rgba(255,255,255,.36);line-height:1.8;max-width:230px;margin-top:12px}
+.flic{display:inline-flex;align-items:center;gap:6px;margin-top:14px;padding:5px 12px;
+  border-radius:var(--pill);background:var(--gdim);border:1px solid rgba(240,180,41,.2);
+  font-size:.6rem;letter-spacing:.12em;text-transform:uppercase;color:var(--gold)}
+.fc h5{font-size:.6rem;letter-spacing:.16em;text-transform:uppercase;color:rgba(255,255,255,.28);margin-bottom:16px}
+.fc ul{list-style:none;display:flex;flex-direction:column;gap:9px}
+.fc ul li a{font-size:.78rem;color:rgba(255,255,255,.4);transition:color .2s}
+.fc ul li a:hover{color:#fff}
+.fc address{font-style:normal;font-size:.78rem;color:rgba(255,255,255,.36);line-height:1.9}
+.fc address a{color:rgba(255,255,255,.62);transition:color .2s}
+.fc address a:hover{color:var(--gold)}
+.fbot{border-top:1px solid rgba(255,255,255,.06);padding-top:22px;
+  display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:10px}
+.fbot p{font-size:.66rem;color:rgba(255,255,255,.26)}
+.fbot span{color:var(--gold)}
+
+/* ── FLOAT CALL ── */
+.fcall{position:fixed;bottom:22px;right:22px;z-index:600;
+  display:flex;align-items:center;gap:9px;padding:11px 20px;
+  background:linear-gradient(135deg,var(--gold),#e8890a);color:#000;
+  border-radius:var(--pill);font-size:.76rem;font-weight:600;
+  box-shadow:0 6px 26px var(--gglow),inset 0 1px 0 rgba(255,255,255,.24);
+  transition:opacity .4s,transform .3s,box-shadow .3s;opacity:0;pointer-events:none}
+.fcall svg{width:14px;height:14px;stroke:#000;fill:none;stroke-width:2.2}
+.fcall:hover{transform:scale(1.06);box-shadow:0 8px 36px rgba(240,180,41,.6)}
+
+/* ── RESPONSIVE ── */
+@media(max-width:1024px){
+  .hin{grid-template-columns:1fr;max-width:580px;padding-top:100px}
+  .hcard{display:none}
+  .sgrid{grid-template-columns:1fr 1fr}
+  .ag{grid-template-columns:1fr;gap:48px}
+  .aimg{aspect-ratio:16/9}
+  .pgrid{grid-template-columns:1fr 1fr}
+  .tgrid{grid-template-columns:1fr}
+  .tbig{grid-column:span 1;grid-template-columns:1fr;gap:20px}
+  .cg{grid-template-columns:1fr}
+  .ftop{grid-template-columns:1fr 1fr;gap:32px}
+  .nlinks,.nbtn{display:none}
+  .ham{display:flex}
+}
+@media(max-width:768px){
+  section{padding:72px 20px}
+  #nav{top:10px;width:calc(100% - 28px)}
+  .sgrid{grid-template-columns:1fr}
+  .pgrid{grid-template-columns:1fr}
+  .ftop{grid-template-columns:1fr}
+  .fbot{flex-direction:column;align-items:flex-start}
+  footer{padding:44px 20px 24px}
+  .fcall{bottom:14px;right:14px}
+}
+@media(max-width:480px){
+  .hh1{font-size:clamp(2.4rem,10vw,3.2rem)}
+  .hbtns{flex-direction:column}
+  .bp,.bg{width:100%;justify-content:center}
+  .fr{grid-template-columns:1fr}
+  .fw{padding:24px 16px}
+}
+</style>
+</head>
+<body>
+
+<!-- BACKGROUND -->
+<div id="bg" aria-hidden="true">
+  <div class="orb o1"></div><div class="orb o2"></div><div class="orb o3"></div>
+  <div class="orb o4"></div><div class="orb o5"></div>
+</div>
+<div id="veil" aria-hidden="true"></div>
+
+<!-- LOADER -->
+<div id="loader">
+  <div class="lcard g">
+    <div class="lbolt">
+      <svg viewBox="0 0 48 60" fill="none">
+        <path class="lbp" d="M31 3L6 35H22L17 57L44 24H28L31 3Z"
+          stroke="url(#lg)" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round"/>
+        <path class="lbf" d="M31 3L6 35H22L17 57L44 24H28L31 3Z" fill="url(#lg)"/>
+        <defs><linearGradient id="lg" x1="6" y1="3" x2="44" y2="57" gradientUnits="userSpaceOnUse">
+          <stop stop-color="#ffd060"/><stop offset="1" stop-color="#f0b429"/>
+        </linearGradient></defs>
+      </svg>
+    </div>
+    <div class="lname">E7 A <span>Electrical</span> Solution</div>
+    <div class="lbar"><div class="lfill"></div></div>
+    <div class="lsub">Edmond, Oklahoma · Est. 2014</div>
+  </div>
+</div>
+
+<!-- NAV -->
+<nav id="nav">
+  <a href="#hero" class="logo">
+    <div class="li"><svg viewBox="0 0 24 30"><path d="M18 2L4 16H12L10 28L22 12H14L18 2Z"/></svg></div>
+    <div class="lt">E7 A <em>Electrical</em></div>
+  </a>
+  <div class="nlinks">
+    <a href="#services" class="nl">Services</a>
+    <a href="#about"    class="nl">About</a>
+    <a href="#process"  class="nl">Process</a>
+    <a href="#testimonials" class="nl">Reviews</a>
+  </div>
+  <a href="#contact" class="nbtn">Free Estimate</a>
+  <button class="ham" id="ham" aria-label="Menu" aria-expanded="false">
+    <span></span><span></span><span></span>
+  </button>
+</nav>
+
+<div class="mob" id="mob">
+  <a href="#services"     onclick="closeMob()">Services</a>
+  <a href="#about"        onclick="closeMob()">About</a>
+  <a href="#process"      onclick="closeMob()">Process</a>
+  <a href="#testimonials" onclick="closeMob()">Reviews</a>
+  <a href="#contact"      onclick="closeMob()" style="color:var(--gold)">Free Estimate</a>
+  <a href="tel:4055550187" onclick="closeMob()" style="font-size:1rem;color:rgba(255,255,255,.45)">(405) 555-0187</a>
+</div>
+
+<!-- HERO -->
+<section id="hero">
+  <div class="hbg" aria-hidden="true"></div>
+  <div class="hin">
+    <div>
+      <div class="hbadge gpill ha"><span class="bdot"></span>Edmond, Oklahoma · Licensed &amp; Insured</div>
+      <h1 class="hh1 ha">Power Your<br><span class="hg">Home Right.</span></h1>
+      <p class="hsub ha">Residential electrical done with precision and care. Panel upgrades, full rewires, EV chargers, and 24/7 emergency response across the OKC metro.</p>
+      <div class="hbtns ha">
+        <a href="#contact" class="bp">Get Free Estimate <svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M3 8h10M9 4l4 4-4 4"/></svg></a>
+        <a href="#services" class="bg">View Services</a>
+      </div>
+    </div>
+    <div class="hcard g ha" style="border-radius:26px">
+      <div class="hclbl">Company at a glance</div>
+      <div class="s2x2">
+        <div class="stile"><span class="snum">10+</span><div class="slbl">Years Experience</div></div>
+        <div class="stile"><span class="snum">500+</span><div class="slbl">Homes Served</div></div>
+        <div class="stile"><span class="snum">4.9★</span><div class="slbl">Google Rating</div></div>
+        <div class="stile"><span class="snum">24/7</span><div class="slbl">Emergency Line</div></div>
+      </div>
+      <div class="hdiv"></div>
+      <a href="tel:4055550187" class="telrow">
+        <div class="telic"><svg viewBox="0 0 24 24"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72c.127.96.361 1.903.7 2.81a2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45c.907.339 1.85.573 2.81.7A2 2 0 0 1 22 16.92z"/></svg></div>
+        <div><div class="telsub">Call 24/7</div><div class="telnum">(405) 555-0187</div></div>
+      </a>
+    </div>
+  </div>
+  <div class="scrl ha"><div class="sct"><div class="scb"></div></div><span>Scroll</span></div>
+</section>
+
+<!-- SERVICES -->
+<section id="services">
+  <div class="wrap">
+    <div class="sh rv">
+      <div class="ey gpill" style="display:inline-flex;margin:0 auto 14px">What We Do</div>
+      <h2 class="ttl">Residential <em>Electrical</em> Services</h2>
+      <p class="sub">Professional solutions for every electrical need — delivered by licensed Oklahoma electricians.</p>
+    </div>
+    <div class="sgrid">
+      <div class="sc rv d1"><div class="sbig">01</div><div class="sico"><svg viewBox="0 0 24 24"><rect x="3" y="3" width="18" height="18" rx="2"/><path d="M9 9h6M9 12h6M9 15h4"/></svg></div><div class="sname">Panel Upgrades &amp; Installation</div><div class="sdesc">100A–400A upgrades. Permit pulled, code-compliant, passes inspection first time.</div><div class="stag">Most Requested</div></div>
+      <div class="sc rv d2"><div class="sbig">02</div><div class="sico"><svg viewBox="0 0 24 24"><path d="M12 2v4M12 18v4M4.93 4.93l2.83 2.83M16.24 16.24l2.83 2.83M2 12h4M18 12h4"/></svg></div><div class="sname">Wiring &amp; Rewiring</div><div class="sdesc">New construction or full home rewires. Knob-and-tube &amp; aluminum remediation.</div><div class="stag">Full Service</div></div>
+      <div class="sc rv d3"><div class="sbig">03</div><div class="sico"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="3"/><path d="M12 2v3M12 19v3M4.22 4.22l2.12 2.12M17.66 17.66l2.12 2.12M2 12h3M19 12h3"/></svg></div><div class="sname">Outlet &amp; Switch Installation</div><div class="sdesc">GFCI, AFCI, USB &amp; smart outlets. Smart switches installed and configured.</div><div class="stag">Quick Install</div></div>
+      <div class="sc rv d4"><div class="sbig">04</div><div class="sico"><svg viewBox="0 0 24 24"><path d="M9 18h6M10 22h4M12 2v4"/><circle cx="12" cy="10" r="4"/></svg></div><div class="sname">Lighting Installation</div><div class="sdesc">Recessed, ceiling fans, exterior, landscape, and smart home lighting systems.</div><div class="stag">Design + Install</div></div>
+      <div class="sc rv d5"><div class="sbig">05</div><div class="sico"><svg viewBox="0 0 24 24"><polygon points="13 2 3 14 12 14 11 22 21 10 12 10 13 2"/></svg></div><div class="sname">Emergency Service</div><div class="sdesc">24/7 response for power outages, sparks, tripped breakers. We answer the phone.</div><div class="stag">24/7 Available</div></div>
+      <div class="sc rv d6"><div class="sbig">06</div><div class="sico"><svg viewBox="0 0 24 24"><rect x="2" y="7" width="20" height="14" rx="2"/><path d="M16 21V5a2 2 0 0 0-2-2h-4a2 2 0 0 0-2 2v16"/><path d="M12 11v4"/></svg></div><div class="sname">EV Charger Installation</div><div class="sdesc">Level 1 &amp; 2 home EV charging — Tesla, Ford, Rivian, Chevy and all major brands.</div><div class="stag">Future Ready</div></div>
+    </div>
+  </div>
+</section>
+
+<!-- ABOUT -->
+<section id="about">
+  <div class="wrap">
+    <div class="ag">
+      <div class="rvl">
+        <div class="aimg">
+          <div class="aimg-art">
+            <!-- Electrical bolt SVG art -->
+            <svg viewBox="0 0 120 150" fill="none">
+              <path d="M90 10L20 80H55L40 140L110 60H70L90 10Z"
+                stroke="url(#ag)" stroke-width="4" stroke-linecap="round" stroke-linejoin="round" opacity=".6"/>
+              <path d="M90 10L20 80H55L40 140L110 60H70L90 10Z"
+                fill="url(#ag)" opacity=".15"/>
+              <circle cx="60" cy="75" r="45" stroke="rgba(240,180,41,.15)" stroke-width="1"/>
+              <circle cx="60" cy="75" r="60" stroke="rgba(240,180,41,.08)" stroke-width="1"/>
+              <defs><linearGradient id="ag" x1="20" y1="10" x2="110" y2="140" gradientUnits="userSpaceOnUse">
+                <stop stop-color="#ffd060"/><stop offset="1" stop-color="#f0b429"/>
+              </linearGradient></defs>
+            </svg>
+            <!-- Floating stats over art -->
+            <div style="position:absolute;top:20px;right:20px;padding:12px 16px;border-radius:12px;background:rgba(240,180,41,.12);border:1px solid rgba(240,180,41,.2);">
+              <div style="font-size:1.5rem;font-weight:700;color:var(--gold);line-height:1">4.9★</div>
+              <div style="font-size:.6rem;color:rgba(255,255,255,.45);letter-spacing:.1em;text-transform:uppercase;margin-top:3px">Google Rating</div>
+            </div>
+            <div style="position:absolute;top:20px;left:20px;padding:12px 16px;border-radius:12px;background:rgba(30,64,175,.2);border:1px solid rgba(96,165,250,.2);">
+              <div style="font-size:1.5rem;font-weight:700;color:#93c5fd;line-height:1">10+</div>
+              <div style="font-size:.6rem;color:rgba(255,255,255,.45);letter-spacing:.1em;text-transform:uppercase;margin-top:3px">Years Exp.</div>
+            </div>
+            <div style="position:absolute;bottom:80px;left:20px;padding:12px 16px;border-radius:12px;background:rgba(14,116,144,.2);border:1px solid rgba(45,212,191,.2);">
+              <div style="font-size:1.5rem;font-weight:700;color:#5eead4;line-height:1">500+</div>
+              <div style="font-size:.6rem;color:rgba(255,255,255,.45);letter-spacing:.1em;text-transform:uppercase;margin-top:3px">Homes Served</div>
+            </div>
+          </div>
+          <div class="acap">
+            <div class="acrow"><span class="acdot"></span>
+              <div><div class="act">Active in Edmond &amp; OKC Metro</div><div class="acs">Licensed since 2014 · Lic. #OKE-29471</div></div>
+            </div>
+          </div>
+        </div>
+      </div>
+      <div class="rvr">
+        <div class="ey gpill">About Us</div>
+        <h2 class="ttl" style="margin-top:14px">Why Edmond<br><em>Trusts Us</em></h2>
+        <blockquote class="aq">"We treat every home like it's our own — because in Edmond, your neighbor is our neighbor."</blockquote>
+        <p class="ab">E7 A Electrical Solution has served Edmond and the OKC metro since 2014. Every technician is licensed, background-checked, and trained to communicate clearly. We pull permits, pass inspections, and stand behind every job we complete.</p>
+        <div class="creds">
+          <div class="crd"><div class="cric"><svg viewBox="0 0 24 24"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/></svg></div><div class="crt"><strong>Oklahoma Electrical License</strong><span>Lic. #OKE-29471 · Full liability &amp; workers' comp</span></div></div>
+          <div class="crd"><div class="cric"><svg viewBox="0 0 24 24"><polyline points="20 6 9 17 4 12"/></svg></div><div class="crt"><strong>Free Written Estimates</strong><span>No pressure. No hidden fees. Clear pricing every time.</span></div></div>
+          <div class="crd"><div class="cric"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/></svg></div><div class="crt"><strong>24/7 Emergency Response</strong><span>We answer because emergencies don't schedule themselves.</span></div></div>
+        </div>
+        <a href="#contact" class="bp" style="display:inline-flex">Get Your Free Estimate <svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M3 8h10M9 4l4 4-4 4"/></svg></a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- PROCESS -->
+<section id="process">
+  <div class="wrap">
+    <div class="rv">
+      <div class="ey gpill">How It Works</div>
+      <h2 class="ttl" style="margin-top:14px">Simple, <em>Transparent</em> Process</h2>
+    </div>
+    <div class="pgrid">
+      <div class="pc rv d1"><div class="pnum">01</div><div class="ptitle">Call or Request Online</div><div class="pdesc">Tell us what you need. We ask a few questions and give you a realistic time window — no runaround.</div></div>
+      <div class="pc rv d2"><div class="pnum">02</div><div class="ptitle">Free On-Site Estimate</div><div class="pdesc">A licensed electrician visits, assesses the job, and gives you a clear written quote. Zero obligation.</div></div>
+      <div class="pc rv d3"><div class="pnum">03</div><div class="ptitle">We Do the Work</div><div class="pdesc">We show up on time, complete the job cleanly, and pass every city inspection first try.</div></div>
+      <div class="pc rv d4"><div class="pnum">04</div><div class="ptitle">You're Covered</div><div class="pdesc">We stand behind every job. If anything isn't right, we come back and fix it — no questions asked.</div></div>
+    </div>
+  </div>
+</section>
+
+<!-- TESTIMONIALS -->
+<section id="testimonials">
+  <div class="wrap">
+    <div class="th rv">
+      <div class="ey gpill" style="display:inline-flex;margin:0 auto 14px">Reviews</div>
+      <h2 class="ttl">What Our <em>Customers</em> Say</h2>
+      <p class="sub">Real homeowners across Edmond &amp; OKC metro.</p>
+    </div>
+    <div class="tgrid">
+      <div class="tc tbig rv d1">
+        <div><div class="tst"><svg class="s" viewBox="0 0 24 24"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/></svg><svg class="s" viewBox="0 0 24 24"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/></svg><svg class="s" viewBox="0 0 24 24"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/></svg><svg class="s" viewBox="0 0 24 24"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/></svg><svg class="s" viewBox="0 0 24 24"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/></svg></div><p class="tq">"I had a full rewire done on my 1970s home. E7 A was incredibly thorough — passed every inspection on the first try. The crew respected my space throughout. I wouldn't call anyone else."</p></div>
+        <div><div class="tau"><div class="tav" style="background:linear-gradient(135deg,#5b21b6,#1e40af)">DW</div><div><div class="tnm">David &amp; Linda Walker</div><div class="tlc">Edmond, OK · Full Home Rewire</div></div></div></div>
+      </div>
+      <div class="tc rv d2"><div class="tst"><svg class="s" viewBox="0 0 24 24"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/></svg><svg class="s" viewBox="0 0 24 24"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/></svg><svg class="s" viewBox="0 0 24 24"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/></svg><svg class="s" viewBox="0 0 24 24"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/></svg><svg class="s" viewBox="0 0 24 24"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/></svg></div><p class="tq">"Called at 10pm Saturday — power was out in half my house. They were here in 45 minutes and fixed it fast. These guys actually answer the phone."</p><div class="tau"><div class="tav" style="background:linear-gradient(135deg,#9d174d,#6b21a8)">KP</div><div><div class="tnm">Karen Petit</div><div class="tlc">Edmond, OK · Emergency</div></div></div></div>
+      <div class="tc rv d3"><div class="tst"><svg class="s" viewBox="0 0 24 24"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/></svg><svg class="s" viewBox="0 0 24 24"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/></svg><svg class="s" viewBox="0 0 24 24"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/></svg><svg class="s" viewBox="0 0 24 24"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/></svg><svg class="s" viewBox="0 0 24 24"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/></svg></div><p class="tq">"Tesla Level 2 charger installed in 2 hours. Clean work, exactly what I was quoted. No surprises."</p><div class="tau"><div class="tav" style="background:linear-gradient(135deg,#0e7490,#1d4ed8)">SR</div><div><div class="tnm">Sarah Reynolds</div><div class="tlc">OKC, OK · EV Charger</div></div></div></div>
+      <div class="tc rv d4"><div class="tst"><svg class="s" viewBox="0 0 24 24"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/></svg><svg class="s" viewBox="0 0 24 24"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/></svg><svg class="s" viewBox="0 0 24 24"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/></svg><svg class="s" viewBox="0 0 24 24"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/></svg><svg class="s" viewBox="0 0 24 24"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/></svg></div><p class="tq">"Panel replaced same-day. The quote I got was exactly the price I paid — no upsells, no surprises. Rare these days."</p><div class="tau"><div class="tav" style="background:linear-gradient(135deg,#b45309,#d97706)">JM</div><div><div class="tnm">James Mitchell</div><div class="tlc">Edmond, OK · Panel Upgrade</div></div></div></div>
+    </div>
+  </div>
+</section>
+
+<!-- CONTACT -->
+<section id="contact">
+  <div class="wrap">
+    <div class="cg">
+      <div class="rvl">
+        <div class="ey gpill">Get In Touch</div>
+        <h2 class="citl" style="margin-top:14px">Let's Talk About<br><em style="background:linear-gradient(135deg,var(--gold),var(--gold2));-webkit-background-clip:text;-webkit-text-fill-color:transparent;background-clip:text;font-style:normal">Your Project</em></h2>
+        <p class="sub" style="margin-bottom:0">We respond within a few hours with a clear answer and a fair estimate — no pressure, no obligation.</p>
+        <div class="cways">
+          <a href="tel:4055550187" class="cw gsm"><div class="cwic"><svg viewBox="0 0 24 24"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72c.127.96.361 1.903.7 2.81a2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45c.907.339 1.85.573 2.81.7A2 2 0 0 1 22 16.92z"/></svg></div><div><div class="cwl">Phone · 24/7</div><div class="cwv">(405) 555-0187</div></div></a>
+          <a href="mailto:info@e7aelectrical.com" class="cw gsm"><div class="cwic"><svg viewBox="0 0 24 24"><path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z"/><polyline points="22,6 12,13 2,6"/></svg></div><div><div class="cwl">Email</div><div class="cwv">info@e7aelectrical.com</div></div></a>
+          <div class="cw gsm" style="cursor:default"><div class="cwic"><svg viewBox="0 0 24 24"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"/><circle cx="12" cy="10" r="3"/></svg></div><div><div class="cwl">Service Area</div><div class="cwv">Edmond &amp; Greater OKC Metro</div></div></div>
+        </div>
+      </div>
+      <div class="rvr">
+        <div class="fw g" style="border-radius:28px">
+          <div class="ftl">Request a Free Estimate</div>
+          <div class="fsl">Usually responds within 2 hours on business days</div>
+          <form onsubmit="handleSubmit(event)" novalidate>
+            <div class="fr">
+              <div class="fg"><label>First Name</label><input type="text" placeholder="John" autocomplete="given-name"/></div>
+              <div class="fg"><label>Last Name</label><input type="text" placeholder="Smith" autocomplete="family-name"/></div>
+            </div>
+            <div class="fr">
+              <div class="fg"><label>Phone</label><input type="tel" placeholder="(405) 000-0000" autocomplete="tel"/></div>
+              <div class="fg"><label>Email</label><input type="email" placeholder="you@email.com" autocomplete="email"/></div>
+            </div>
+            <div class="fg">
+              <label>Service Needed</label>
+              <select><option value="" disabled selected>Select a service…</option><option>Panel Upgrade</option><option>Wiring &amp; Rewiring</option><option>Outlet &amp; Switch</option><option>Lighting</option><option>Emergency Service</option><option>EV Charger</option><option>Other</option></select>
+            </div>
+            <div class="fg"><label>Tell Us About Your Project</label><textarea placeholder="Describe what you need — home size, current issue, timeline…"></textarea></div>
+            <button type="submit" class="fbtn" id="fbtn">Send Request — It's Free</button>
+          </form>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- FOOTER -->
+<footer>
+  <div class="ft">
+    <div class="ftop">
+      <div class="fbl">
+        <div class="logo"><div class="li" style="width:26px;height:26px;border-radius:8px"><svg viewBox="0 0 24 30" style="width:12px;height:12px"><path d="M18 2L4 16H12L10 28L22 12H14L18 2Z" stroke="#000" fill="none" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/></svg></div><div class="lt" style="font-size:.83rem">E7 A <em>Electrical</em></div></div>
+        <p>Licensed residential electrical contractors in Edmond, Oklahoma. Serving the OKC metro since 2014.</p>
+        <div class="flic">⚡ Lic. #OKE-29471</div>
+      </div>
+      <div class="fc"><h5>Services</h5><ul><li><a href="#services">Panel Upgrades</a></li><li><a href="#services">Wiring &amp; Rewiring</a></li><li><a href="#services">Outlets</a></li><li><a href="#services">Lighting</a></li><li><a href="#services">EV Chargers</a></li><li><a href="#services">Emergency</a></li></ul></div>
+      <div class="fc"><h5>Company</h5><ul><li><a href="#about">About Us</a></li><li><a href="#process">Process</a></li><li><a href="#testimonials">Reviews</a></li><li><a href="#contact">Contact</a></li><li><a href="#contact">Free Estimate</a></li></ul></div>
+      <div class="fc"><h5>Contact</h5><address><a href="tel:4055550187">(405) 555-0187</a><br><a href="mailto:info@e7aelectrical.com">info@e7aelectrical.com</a><br>Edmond, Oklahoma<br>OKC Metro</address></div>
+    </div>
+    <div class="fbot">
+      <p>© 2024 <span>E7 A Electrical Solution</span>. All rights reserved.</p>
+      <p>24/7 Emergency: <span>(405) 555-0187</span></p>
+    </div>
+  </div>
+</footer>
+
+<!-- FLOAT CALL -->
+<a href="tel:4055550187" class="fcall" id="fcall">
+  <svg viewBox="0 0 24 24"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72c.127.96.361 1.903.7 2.81a2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45c.907.339 1.85.573 2.81.7A2 2 0 0 1 22 16.92z"/></svg>
+  Call Now · 24/7
+</a>
+
+<script>
+/* ── SMOOTH SCROLL ── */
+document.querySelectorAll('a[href^="#"]').forEach(a => {
+  a.addEventListener('click', e => {
+    const id = a.getAttribute('href').slice(1);
+    const el = document.getElementById(id);
+    if (!el) return;
+    e.preventDefault();
+    window.scrollTo({ top: el.offsetTop - 76, behavior: 'smooth' });
+  });
+});
+
+/* ── LOADER + HERO REVEAL ──
+   Loader animates for ~2s then hides.
+   After fade, each .ha element reveals in stagger.
+   Failsafe hides loader at 5s no matter what.
+─────────────────────────────────────────────── */
+const loader = document.getElementById('loader');
+
+function revealHero() {
+  document.querySelectorAll('.ha').forEach((el, i) => {
+    setTimeout(() => el.classList.add('show'), i * 140);
+  });
+}
+
+function hideLoader() {
+  loader.classList.add('out');
+  setTimeout(revealHero, 680);
+}
+
+const failsafe = setTimeout(hideLoader, 5000);
+
+// Hide at 2.6s — no dependency on images or fonts
+setTimeout(() => {
+  clearTimeout(failsafe);
+  hideLoader();
+}, 2600);
+
+/* ── NAV ── */
+const nav = document.getElementById('nav');
+const fc  = document.getElementById('fcall');
+const secs = [...document.querySelectorAll('section[id]')];
+const nls  = [...document.querySelectorAll('.nl')];
+
+window.addEventListener('scroll', () => {
+  const y = window.scrollY;
+  nav.classList.toggle('scrolled', y > 50);
+  fc.style.opacity = y > 400 ? '1' : '0';
+  fc.style.pointerEvents = y > 400 ? 'auto' : 'none';
+  let cur = '';
+  secs.forEach(s => { if (y >= s.offsetTop - 120) cur = s.id; });
+  nls.forEach(a => a.classList.toggle('on', a.getAttribute('href') === '#' + cur));
+}, { passive: true });
+
+/* ── HAMBURGER ── */
+const ham = document.getElementById('ham');
+const mob = document.getElementById('mob');
+ham.addEventListener('click', () => {
+  const open = ham.classList.toggle('open');
+  mob.classList.toggle('open', open);
+  ham.setAttribute('aria-expanded', String(open));
+  document.body.style.overflow = open ? 'hidden' : '';
+});
+function closeMob() {
+  ham.classList.remove('open'); mob.classList.remove('open');
+  ham.setAttribute('aria-expanded', 'false');
+  document.body.style.overflow = '';
+}
+
+/* ── SCROLL REVEAL ── */
+new IntersectionObserver(entries => {
+  entries.forEach(e => {
+    if (e.isIntersecting) { e.target.classList.add('in'); }
+  });
+}, { threshold: .08 }).observe
+// Apply to all reveal elements
+;(function() {
+  const obs = new IntersectionObserver(entries => {
+    entries.forEach(e => { if (e.isIntersecting) { e.target.classList.add('in'); }});
+  }, { threshold: .08, rootMargin: '0px 0px -20px 0px' });
+  document.querySelectorAll('.rv,.rvl,.rvr').forEach(el => obs.observe(el));
+})();
+
+/* ── 3D TILT ── */
+document.querySelectorAll('.sc,.pc,.tc,.stile').forEach(card => {
+  card.addEventListener('mousemove', e => {
+    const r = card.getBoundingClientRect();
+    const x = ((e.clientX - r.left) / r.width - .5) * 8;
+    const y = ((e.clientY - r.top) / r.height - .5) * 8;
+    card.style.transform = `perspective(700px) rotateX(${-y}deg) rotateY(${x}deg) translateY(-5px)`;
+  });
+  card.addEventListener('mouseleave', () => { card.style.transform = ''; });
+});
+
+/* ── FORM ── */
+function handleSubmit(e) {
+  e.preventDefault();
+  const btn = document.getElementById('fbtn');
+  btn.textContent = '✓ Sent — we\'ll be in touch soon!';
+  btn.style.background = 'linear-gradient(135deg,#22c55e,#16a34a)';
+  btn.style.color = '#fff';
+  btn.disabled = true;
+  setTimeout(() => {
+    btn.textContent = 'Send Request — It\'s Free';
+    btn.style.background = ''; btn.style.color = ''; btn.disabled = false;
+    e.target.reset();
+  }, 5000);
+}
+</script>
+</body>
+</html>
